@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IoT telemetry v1",
+  "type": "object",
+  "required": ["schema_version", "device_id", "event_time", "temperature"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "device_id": { "type": "string", "pattern": "\\S" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "temperature": {
+      "type": "string",
+      "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?$"
+    }
+  },
+  "additionalProperties": true
+}

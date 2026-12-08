@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IoT telemetry v2",
+  "type": "object",
+  "required": ["schema_version", "sensor_id", "event_time", "temperature_c"],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "sensor_id": { "type": "string", "pattern": "\\S" },
+    "event_time": { "type": "string", "format": "date-time" },
+    "temperature_c": { "type": "number" },
+    "battery_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 }
+  },
+  "additionalProperties": true
+}
